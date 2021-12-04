@@ -80,6 +80,8 @@ Most basic container type widget. Can contain a single widget.
 
 ## Grid
 
+**Extends Widget**
+
 A container type widget that holds a grid of widgets. Automatically assigns space to each child widget based on configurable weights.
 
 ### Fields
@@ -106,11 +108,29 @@ A container type widget that holds a grid of widgets. Automatically assigns spac
 
 ## Text
 
+**Extends Widget**
+
 Contains text. Obviously.
 
 ### Fields
 
 |Field|Type/Values|Default|Description|
 |:--|:--|:--|:--|
+|text|string|""|The text|
+|text_align|"left" \| "center" \| "right"|"center"|The position of the text within the widget|
+|wrapping|boolean|true|Whether the text should wrap when the widget runs out of horizontal space|
+
+### Internal Fields
+
+|Field|Type/Values|Default|Description|
+|:--|:--|:--|:--|
+|text_changed|boolean|false|Whether the text was just changed|
 
 ### Functions
+
+**new**(text: *string*) - Constructor. Optionally specify the text.
+
+**set_text**(text: *string*) - Sets the widget's text.
+
+## Input
+
