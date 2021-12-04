@@ -98,7 +98,7 @@ A container type widget that holds a grid of widgets. Automatically assigns spac
 
 ### Functions
 
-**new**(w: *int*, h: *int*) - Constructor. Specify the width and height of the grid.
+**new**(w: *int*, h: *int*) - Constructor. You must specify the width and height of the grid.
 
 **add_child**(widget: *Widget*, x: *int*, y: *int*) - Adds a child widget to the grid at (x,y).
 
