@@ -134,3 +134,39 @@ Contains text. Obviously.
 
 ## Input
 
+**Extends Widget**
+
+Basic text input box. Fixed size with horizontal scrolling.
+
+### Fields
+
+|Field|Type/Values|Default|Description|
+|:--|:--|:--|:--|
+|text|string|""|The text|
+|hint_text|string|""|The hint text, shown when text is empty|
+|box_width|int|10|The fixed width of the input box|
+|hint_color|color|light_gray|The color of the hint text|
+|box_color|color|gray|The color of the input box|
+
+### Internal Fields
+
+|Field|Type/Values|Default|Description|
+|:--|:--|:--|:--|
+|cursor_index|int|1|The index of the cursor in the text|
+|scroll|int|1|The number of characters the text is currently scrolled to the right|
+
+### Functions
+
+**new**(text: *string*, hint_text: *string*, box_width: *int*, hint_color: *color*, box_color: *color*) - Constructor. Optionally specify the text, hint text, input box width, input box color, and hint text color.
+
+**set_cursor_index**(index: *int*) - Sets the cursor index in the text to the given index, scrolling the text if necessary.
+
+**set_text**(text: *string*) - Sets the widget's text.
+
+**set_hint_text**(hint_text: *string*) - Sets the widget's hint text.
+
+**set_box_width**(box_width: *int*) - Sets the width of the input box.
+
+**set_hint_color**(hint_color: *color*) - Sets the color of the hint text.
+
+**set_box_color**(box_color: *color*) - Sets the color of the input box.
