@@ -2,7 +2,7 @@
 
 ## Widget
 
-Base widget class. Can't be used as is but can be extended to create custom widgets.
+Base class for all widgets, can be extended to create custom widgets. Totally useless when added to the GUI.
 
 ### Fields
 |Field|Type/Values|Default|Description|
@@ -24,6 +24,8 @@ Base widget class. Can't be used as is but can be extended to create custom widg
 
 ### Functions
 
+**new**() - Constructor.
+
 **set_visible**(visible: *boolean*) - Sets the visibility of the widget and queues a screen redraw if needed.
 
 **set_fill_mode**(fill_mode: *string*) - Sets the fill mode of the widget and queues a resize if needed.
@@ -43,6 +45,8 @@ Base widget class. Can't be used as is but can be extended to create custom widg
 
 ### Internal Functions
 
+**update_size_want**() - Updates the widget's minimum desired size based on its content.
+
 **update_rect**(available_rect: *table*) - Updates the widget's rect based on the given rect describing the available space.
 
 **draw**() - Draws the widget to the render buffer.
@@ -57,6 +61,8 @@ Base widget class. Can't be used as is but can be extended to create custom widg
 
 ## Frame
 
+**Extends Widget**
+
 Most basic container type widget. Can contain a single widget.
 
 ### Fields
@@ -66,3 +72,45 @@ Most basic container type widget. Can contain a single widget.
 
 ### Functions
 
+**add_child**(widget: *Widget*) - Adds a child widget to the frame.
+
+**remove_child**() - Removes the child widget from the frame.
+
+**get_child**() - Gets the frame's child widget.
+
+## Grid
+
+A container type widget that holds a grid of widgets. Automatically assigns space to each child widget based on configurable weights.
+
+### Fields
+|Field|Type/Values|Default|Description|
+|:--|:--|:--|:--|
+|grid_size|table|*defined in constructor*|The size of the grid|
+|weights|table|{rows={1,1,...},cols={1,1,...}}|The weights of each row and column|
+
+### Internal Fields
+
+|Field|Type/Values|Default|Description|
+|:--|:--|:--|:--|
+|grid|table|{}|Contains all the grid's child widgets|
+
+### Functions
+
+**new**(w: *int*, h: *int*) - Constructor. Specify the width and height of the grid.
+
+**add_child**(widget: *Widget*, x: *int*, y: *int*) - Adds a child widget to the grid at (x,y).
+
+**remove_child**(x: *int*, y: *int*) - Removes the child widget at (x,y) from the grid.
+
+**get_child**(x: *int*, y: *int*) - Gets the child widget at (x,y) in the grid.
+
+## Text
+
+Contains text. Obviously.
+
+### Fields
+
+|Field|Type/Values|Default|Description|
+|:--|:--|:--|:--|
+
+### Functions
