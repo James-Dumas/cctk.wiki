@@ -1,4 +1,6 @@
-**Note:** All widget functions should always be called with the object:func() syntax or by passing itself as the first argument.
+All widget functions should always be called with the object:func() syntax or by passing itself as the first argument.
+
+Functions starting with `on_` are GUI event functions. They are not implemented on the widget classes, but can be implemented on instances of widgets to serve as event handlers.
 
 ## Widget
 
@@ -13,7 +15,6 @@ Base class for all widgets, can be extended to create custom widgets. Totally us
 |v_align|"top" \| "center" \| "bottom"|"center"|Vertical position of widget within available space|
 |fg_color|color|white|Foreground color (text color)|
 |bg_color|color|*inherits from parent*|Background color|
-|event_handlers|table|{}|Table for adding event handlers to widgets|
 |padding|table|{left=0, right=0, top=0, bottom=0}|Amount of padding characters on each side of the widget|
 
 ### Internal Fields
@@ -21,6 +22,7 @@ Base class for all widgets, can be extended to create custom widgets. Totally us
 |:--|:--|:--|:--|
 |rect|table|{x=0, y=0, w=0, h=0}|The absolute position and size of the widget|
 |size_want|table|{w=0, h=0}|The minimum size desired by the widget|
+|event_handlers|table|{}|Table for adding OS event handlers to widgets|
 
 ### Functions
 
@@ -57,7 +59,7 @@ Base class for all widgets, can be extended to create custom widgets. Totally us
 
 **handle_tick**() - Called every tick. Calls widget's **on_tick** if it is defined.
 
-**handle_event**(event: *string*, ...) - Called when any event occurs. Calls the function in **event_handlers** for the given event type, if one is defined.
+**handle_event**(event: *string*, ...) - Called when any OS event occurs. Calls the function in **event_handlers** for the given event type, if one is defined.
 
 ## Frame
 
