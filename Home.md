@@ -26,3 +26,4 @@
   * Image
 * More events
   * on mouse over
+  * on key pressed (when focused)
