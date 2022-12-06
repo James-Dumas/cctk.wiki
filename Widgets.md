@@ -1,6 +1,9 @@
 All widget functions should always be called with the object:func() syntax or by passing itself as the first argument.
 
-Functions starting with `on_` are GUI event functions. They are not implemented on the widget classes, but can be implemented on instances of widgets to serve as event handlers.
+OS event handler functions can be inserted into the `event_handlers` table of any widget, with the key being the name of the event to handle. OS events propagate downwards from the root widget.
+
+Functions starting with `on_` are GUI event handler functions. They are not implemented on the widget classes, but can be implemented on instances of widgets to add custom interaction behavior. GUI events do not propagate.
+
 
 ## Widget
 
@@ -16,13 +19,13 @@ Base class for all widgets, can be extended to create custom widgets. Totally us
 |fg_color|color|white|Foreground color (text color)|
 |bg_color|color|*inherits from parent*|Background color|
 |padding|table|{left=0, right=0, top=0, bottom=0}|Amount of padding characters on each side of the widget|
+|event_handlers|table|{}|Table for adding OS event handlers to widgets|
 
 ### Internal Fields
 |Field|Type/Values|Default|Description|
 |:--|:--|:--|:--|
 |rect|table|{x=0, y=0, w=0, h=0}|The absolute position and size of the widget|
 |size_want|table|{w=0, h=0}|The minimum size desired by the widget|
-|event_handlers|table|{}|Table for adding OS event handlers to widgets|
 
 ### Functions
 
@@ -60,6 +63,18 @@ Base class for all widgets, can be extended to create custom widgets. Totally us
 **handle_tick**() - Called every tick. Calls widget's **on_tick** if it is defined.
 
 **handle_event**(event: *string*, ...) - Called when any OS event occurs. Calls the function in **event_handlers** for the given event type, if one is defined.
+
+
+### Event Handlers
+
+**on_focus**() - Called when a widget gains focus. This happens when it is clicked on, or set with **set_focused**.
+
+**on_lose_focus**() - Called when a widget loses focus. This happens when another widget gains focus.
+
+**on_tick**() - Called every game tick.
+
+**on_click**(btn: *int*, x: *int*, y: *int*) - Called when the widget is clicked on.
+
 
 ## Frame
 
@@ -172,3 +187,10 @@ Basic text input box. Fixed size with horizontal scrolling.
 **set_hint_color**(hint_color: *color*) - Sets the color of the hint text.
 
 **set_box_color**(box_color: *color*) - Sets the color of the input box.
+
+
+### Event Handlers
+
+**on_change**(oldText: *string*) - Called when the text is changed by typing in the input box.
+
+**on_enter**() - Called when the Enter key is pressed while the widget is focused.
