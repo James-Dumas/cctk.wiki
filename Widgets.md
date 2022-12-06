@@ -73,7 +73,7 @@ Base class for all widgets, can be extended to create custom widgets. Totally us
 
 **on_tick**() - Called every game tick.
 
-**on_click**(btn: *int*, x: *int*, y: *int*) - Called when the widget is clicked on.
+**on_click**(btn: *int*, x: *int*, y: *int*) - Called when the widget is clicked on. Note that x and y are *not* relative to the widget.
 
 
 ## Frame
