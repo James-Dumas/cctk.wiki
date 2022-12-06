@@ -1,6 +1,6 @@
 All widget functions should always be called with the object:func() syntax or by passing itself as the first argument.
 
-OS event handler functions can be inserted into the `event_handlers` table of any widget, with the key being the name of the event to handle. OS events propagate downwards from the root widget.
+OS event handler functions can be inserted into the `event_handlers` table of any widget, with the key being the name of the event to handle. OS events propagate downwards from the root widget, and any handlers are called regardless of a widget's focus state.
 
 Functions starting with `on_` are GUI event handler functions. They are not implemented on the widget classes, but can be implemented on instances of widgets to add custom interaction behavior. GUI events do not propagate.
 
