@@ -26,4 +26,3 @@
   * Image
 * More events
   * on mouse over
-  * on text change
