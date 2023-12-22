@@ -20,6 +20,7 @@
 * More widgets
   * Check box
   * Radio Button
+  * File Picker
   * Scrollable
   * Long Input
   * Canvas
