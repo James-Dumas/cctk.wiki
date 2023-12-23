@@ -4,7 +4,6 @@ OS event handler functions can be inserted into the `event_handlers` table of an
 
 Functions starting with `on_` are GUI event handler functions. They are not implemented on the widget classes, but can be implemented on instances of widgets to add custom interaction behavior. GUI events do not propagate.
 
-
 ## Widget
 
 Base class for all widgets, can be extended to create custom widgets. Totally useless when added to the GUI.
@@ -29,51 +28,71 @@ Base class for all widgets, can be extended to create custom widgets. Totally us
 
 ### Functions
 
-**new**() - Constructor.
+**new**()
+- Constructor.
 
-**set_visible**(visible: *boolean*) - Sets the visibility of the widget and queues a screen redraw if needed.
+**set_visible**(visible: *boolean*)
+- Sets the visibility of the widget and queues a screen redraw if needed.
 
-**set_fill_mode**(fill_mode: *string*) - Sets the fill mode of the widget and queues a resize if needed.
+**set_fill_mode**(fill_mode: *string*)
+ - Sets the fill mode of the widget and queues a resize if needed.
 
-**set_h_align**(h_align: *string*) - Sets the horizontal alignment of the widget and queues a resize if needed.
+**set_h_align**(h_align: *string*)
+ - Sets the horizontal alignment of the widget and queues a resize if needed.
 
-**set_v_align**(v_align: *string*) - Sets the vertical alignment of the widget and queues a resize if needed.
+**set_v_align**(v_align: *string*)
+ - Sets the vertical alignment of the widget and queues a resize if needed.
 
-**set_fg_color**(fg_color: *color*) - Sets the foreground color of the widget and queues a redraw if needed.
+**set_fg_color**(fg_color: *color*)
+ - Sets the foreground color of the widget and queues a redraw if needed.
 
-**set_bg_color**(bg_color: *color*) - Sets the background color of the widget and queues a redraw if needed.
+**set_bg_color**(bg_color: *color*)
+ - Sets the background color of the widget and queues a redraw if needed.
 
-**set_focused**() - Sets this widget as the focused widget. If **visible** is *false*, unsets focused widget.
+**set_focused**()
+ - Sets this widget as the focused widget. If **visible** is *false*, unsets focused widget.
 
-**is_focused**() - Returns whether or not the widget is focused.
+**is_focused**()
+ - Returns whether or not the widget is focused.
 
 
 ### Internal Functions
 
-**update_size_want**() - Updates the widget's minimum desired size based on its content.
+**update_size_want**()
+ - Updates the widget's minimum desired size based on its content.
 
-**update_rect**(available_rect: *table*) - Updates the widget's rect based on the given rect describing the available space.
+**update_rect**(available_rect: *table*)
+ - Updates the widget's rect based on the given rect describing the available space.
 
-**draw**() - Draws the widget to the render buffer.
+**draw**()
+ - Draws the widget to the render buffer.
 
-**get_widget_by_pos**(x: *int*, y: *int*) - Returns the widget that the given coordinates are contained within.
+**get_widget_by_pos**(x: *int*, y: *int*)
+ - Returns the widget that the given coordinates are contained within.
 
-**handle_click**(btn: *int*, x: *int*, y: *int*) - Called when widget is clicked on. Sets widget focused and calls widget's **on_click** if it is defined.
+**handle_click**(btn: *int*, x: *int*, y: *int*)
+ - Called when widget is clicked on. Sets widget focused and calls widget's **on_click** if it is defined.
 
-**handle_tick**() - Called every tick. Calls widget's **on_tick** if it is defined.
+**handle_tick**()
+ - Called every tick. Calls widget's **on_tick** if it is defined.
 
-**handle_event**(event: *string*, ...) - Called when any OS event occurs. Calls the function in **event_handlers** for the given event type, if one is defined.
+**handle_event**(event: *string*, ...)
+ - Called when any OS event occurs. Calls the function in **event_handlers** for the given event type, if one is defined.
 
 
 ### Event Handlers
 
-**on_focus**() - Called when a widget gains focus. This happens when it is clicked on, or set with **set_focused**.
+**on_focus**()
+ - Called when a widget gains focus. This happens when it is clicked on, or set with **set_focused**.
 
-**on_lose_focus**() - Called when a widget loses focus. This happens when another widget gains focus.
+**on_lose_focus**()
+ - Called when a widget loses focus. This happens when another widget gains focus.
 
-**on_tick**() - Called every game tick.
+**on_tick**()
+ - Called every game tick.
 
-**on_click**(btn: *int*, x: *int*, y: *int*) - Called when the widget is clicked on. Note that x and y are *not* relative to the widget.
+**on_click**(btn: *int*, x: *int*, y: *int*)
+ - Called when the widget is clicked on. Note that x and y are *not* relative to the widget.
 
 
 ## Frame
@@ -89,11 +108,14 @@ Most basic container type widget. Can contain a single widget.
 
 ### Functions
 
-**add_child**(widget: *Widget*) - Adds a child widget to the frame.
+**add_child**(widget: *Widget*)
+ - Adds a child widget to the frame.
 
-**remove_child**() - Removes the child widget from the frame.
+**remove_child**()
+ - Removes the child widget from the frame.
 
-**get_child**() - Gets the frame's child widget.
+**get_child**()
+ - Gets the frame's child widget.
 
 ## Grid
 
@@ -115,13 +137,17 @@ A container type widget that holds a grid of widgets. Automatically assigns spac
 
 ### Functions
 
-**new**(w: *int*, h: *int*) - Constructor. You must specify the width and height of the grid.
+**new**(w: *int*, h: *int*)
+ - Constructor. You must specify the width and height of the grid.
 
-**add_child**(widget: *Widget*, x: *int*, y: *int*) - Adds a child widget to the grid at (x,y).
+**add_child**(widget: *Widget*, x: *int*, y: *int*)
+ - Adds a child widget to the grid at (x,y).
 
-**remove_child**(x: *int*, y: *int*) - Removes the child widget at (x,y) from the grid.
+**remove_child**(x: *int*, y: *int*)
+ - Removes the child widget at (x,y) from the grid.
 
-**get_child**(x: *int*, y: *int*) - Gets the child widget at (x,y) in the grid.
+**get_child**(x: *int*, y: *int*)
+ - Gets the child widget at (x,y) in the grid.
 
 ## Text
 
@@ -145,9 +171,11 @@ Contains text. Obviously.
 
 ### Functions
 
-**new**(text: *string*) - Constructor. Optionally specify the text.
+**new**(text: *string*)
+ - Constructor. Optionally specify the text.
 
-**set_text**(text: *string*) - Sets the widget's text.
+**set_text**(text: *string*)
+ - Sets the widget's text.
 
 ## Input
 
@@ -176,21 +204,29 @@ Basic text input box. Fixed one-line height with horizontal scrolling.
 
 **new**(text: *string*, hint_text: *string*, box_width: *int*, hint_color: *color*, box_color: *color*) - Constructor. Optionally specify the text, hint text, input box width, input box color, and hint text color.
 
-**set_cursor_index**(index: *int*) - Sets the cursor index in the text to the given index, scrolling the text if necessary.
+**set_cursor_index**(index: *int*)
+ - Sets the cursor index in the text to the given index, scrolling the text if necessary.
 
-**set_text**(text: *string*) - Sets the widget's text.
+**set_text**(text: *string*)
+ - Sets the widget's text.
 
-**set_hint_text**(hint_text: *string*) - Sets the widget's hint text.
+**set_hint_text**(hint_text: *string*)
+ - Sets the widget's hint text.
 
-**set_box_width**(box_width: *int*) - Sets the width of the input box.
+**set_box_width**(box_width: *int*)
+ - Sets the width of the input box.
 
-**set_hint_color**(hint_color: *color*) - Sets the color of the hint text.
+**set_hint_color**(hint_color: *color*)
+ - Sets the color of the hint text.
 
-**set_box_color**(box_color: *color*) - Sets the color of the input box.
+**set_box_color**(box_color: *color*)
+ - Sets the color of the input box.
 
 
 ### Event Handlers
 
-**on_change**(oldText: *string*) - Called when the text is changed by typing in the input box.
+**on_change**(oldText: *string*)
+ - Called when the text is changed by typing in the input box.
 
-**on_enter**() - Called when the Enter key is pressed while the widget is focused.
+**on_enter**()
+ - Called when the Enter key is pressed while the widget is focused.
