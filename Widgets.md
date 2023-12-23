@@ -6,7 +6,7 @@ Functions starting with `on_` are GUI event handler functions. They are not impl
 
 ## Widget
 
-Base class for all widgets, can be extended to create custom widgets. Totally useless when added to the GUI.
+Base class for all widgets, can be extended to create custom widgets. Not very useful on its own.
 
 ### Fields
 |Field|Type/Values|Default|Description|
