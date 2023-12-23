@@ -15,14 +15,15 @@
 * [Text](https://github.com/James-Dumas/cctk/wiki/Widgets#text)
 * [Input](https://github.com/James-Dumas/cctk/wiki/Widgets#input)
 
-## Creating custom widgets
+## Creating Custom Widgets
 
-## Planned features
+## Planned Features
 
 * More widgets
-  * Check box
+  * Check Box
   * Radio Button
   * File Picker
+  * Drop-Down
   * Scrollable
   * Long Input
   * Canvas
@@ -30,3 +31,4 @@
 * More events
   * on mouse over
   * on key pressed (when focused)
+* Absolute & relative positioning
