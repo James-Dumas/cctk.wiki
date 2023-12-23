@@ -153,7 +153,7 @@ Contains text. Obviously.
 
 **Extends Widget**
 
-Basic text input box. Fixed size with horizontal scrolling.
+Basic text input box. Fixed one-line height with horizontal scrolling.
 
 ### Fields
 
