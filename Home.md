@@ -8,10 +8,10 @@
 
 ## Widgets
 
-* Frame
-* Grid
-* Text
-* Input
+* [Frame](https://github.com/James-Dumas/cctk/wiki/Widgets#frame)
+* [Grid](https://github.com/James-Dumas/cctk/wiki/Widgets#grid)
+* [Text](https://github.com/James-Dumas/cctk/wiki/Widgets#text)
+* [Input](https://github.com/James-Dumas/cctk/wiki/Widgets#input)
 
 ## Creating custom widgets
 
