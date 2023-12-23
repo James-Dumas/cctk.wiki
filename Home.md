@@ -6,7 +6,7 @@
 
 ## Examples
 
-[Responsiveness Demo](https://github.com/James-Dumas/cctk/blob/main/examples/responsive.lua)
+- [Responsiveness Demo](https://github.com/James-Dumas/cctk/blob/main/examples/responsive.lua)
 
 ## Widgets
 
