@@ -13,8 +13,8 @@ Base class for all widgets, can be extended to create custom widgets. Not very u
 |:--|:--|:--|:--|
 |visible|boolean|true|If true, the widget will be drawn|
 |fill_mode|"none" \| "horizontal" \| "vertical" \| "full"|"none"|Which directions a widget should fill all available space|
-|h_align|"left" \| "center" \| "right"|"center"|Horizontal position of widget within available space|
-|v_align|"top" \| "center" \| "bottom"|"center"|Vertical position of widget within available space|
+|h_align|"left" \| "center" \| "right"|"left"|Horizontal position of widget within available space|
+|v_align|"top" \| "center" \| "bottom"|"top"|Vertical position of widget within available space|
 |fg_color|color|white|Foreground color (text color)|
 |bg_color|color|*inherits from parent*|Background color|
 |padding|table|{left=0, right=0, top=0, bottom=0}|Amount of padding characters on each side of the widget|
@@ -64,11 +64,14 @@ Base class for all widgets, can be extended to create custom widgets. Not very u
 **update_rect**(available_rect: *table*)
  - Updates the widget's rect based on the given rect describing the available space.
 
-**draw**()
- - Draws the widget to the render buffer.
+**draw**(buf)
+ - Draws the widget to the given buffer.
 
 **get_widget_by_pos**(x: *int*, y: *int*)
  - Returns the widget that the given coordinates are contained within.
+
+**get_inner_rect**()
+ - Returns the rect inside the widget's padding.
 
 **handle_click**(btn: *int*, x: *int*, y: *int*)
  - Called when widget is clicked on. Sets widget focused and calls widget's **on_click** if it is defined.
@@ -105,8 +108,13 @@ Most basic container type widget. Can contain a single widget.
 |Field|Type/Values|Default|Description|
 |:--|:--|:--|:--|
 |child|Widget|nil|The contained widget|
+|show_border|boolean|false|Display a border on the outside of the widget|
+|border_chars|border_chars|diamonds|Border style, presets exist in the border_presets object|
 
 ### Functions
+
+**new**(show_border: *boolean*)
+ - Constructor. All fields optional.
 
 **add_child**(widget: *Widget*)
  - Adds a child widget to the frame.
@@ -116,6 +124,7 @@ Most basic container type widget. Can contain a single widget.
 
 **get_child**()
  - Gets the frame's child widget.
+
 
 ## Grid
 
@@ -149,6 +158,7 @@ A container type widget that holds a grid of widgets. Automatically assigns spac
 **get_child**(x: *int*, y: *int*)
  - Gets the child widget at (x,y) in the grid.
 
+
 ## Text
 
 **Extends Widget**
@@ -159,7 +169,7 @@ Contains text. Obviously.
 
 |Field|Type/Values|Default|Description|
 |:--|:--|:--|:--|
-|text|string|""|The text|
+|text|string|""|The text. Don't set this directly, use `set_text(text)`|
 |text_align|"left" \| "center" \| "right"|"center"|The position of the text within the widget|
 |wrapping|boolean|true|Whether the text should wrap when the widget runs out of horizontal space|
 
@@ -168,14 +178,20 @@ Contains text. Obviously.
 |Field|Type/Values|Default|Description|
 |:--|:--|:--|:--|
 |text_changed|boolean|false|Whether the text was just changed|
+|lines|array[string]|{}|The text separated by newlines|
+|max_len|int|0|The length of the longest line in `lines`|
+|wrapped_lines|array[string]|{}|The lines of text after wrapping|
+|wrapped_max_len|int|0|The length of the longest line in `wrapped_lines`|
+
 
 ### Functions
 
-**new**(text: *string*)
- - Constructor. Optionally specify the text.
+**new**(text: *string*, text_align: "left"|"center"|"right")
+ - Constructor. All fields optional.
 
 **set_text**(text: *string*)
  - Sets the widget's text.
+
 
 ## Input
 
@@ -202,7 +218,8 @@ Basic text input box. Fixed one-line height with horizontal scrolling.
 
 ### Functions
 
-**new**(text: *string*, hint_text: *string*, box_width: *int*, hint_color: *color*, box_color: *color*) - Constructor. Optionally specify the text, hint text, input box width, input box color, and hint text color.
+**new**(text: *string*, hint_text: *string*, box_width: *int*, hint_color: *color*, box_color: *color*)
+ - Constructor. All fields optional.
 
 **set_cursor_index**(index: *int*)
  - Sets the cursor index in the text to the given index, scrolling the text if necessary.
@@ -230,3 +247,41 @@ Basic text input box. Fixed one-line height with horizontal scrolling.
 
 **on_enter**()
  - Called when the Enter key is pressed while the widget is focused.
+
+
+## Scrollable
+
+A container widget that can scroll its contents either vertically or horizontally.
+
+### Fields
+|Field|Type/Values|Default|Description|
+|:--|:--|:--|:--|
+|child|Widget|nil|The contained widget|
+|min_size|int|10|Minimum size of the widget on the scrolling axis|
+|scroll_dir|"vertical" | "horizontal"|"vertical"|Which direction to scroll the contents|
+|show_scrollbar|boolean|true|Whether to display a scrollbar on the side of the widget|
+|flip_scrollbar_side|boolean|false|Displays the scrollbar on the left instead of right, or top instead of bottom|
+
+### Internal Fields
+
+|Field|Type/Values|Default|Description|
+|:--|:--|:--|:--|
+|scroll|int|1|The number of rows/columns the content is currently scrolled|
+|scroll_max|int|1|The number of rows/columns the content can be scrolled|
+
+### Functions
+
+**new**(min_size: *int*, scroll_dir: "vertical"|"horizontal", show_scrollbar: *boolean*, flip_scrollbar_side: *boolean*)
+ - Constructor.  All fields optional.
+
+**set_scroll**(scroll: *int*)
+ - Sets the current scroll position.
+
+**add_child**(widget: *Widget*)
+ - Adds a child widget to the scrollable.
+
+**remove_child**()
+ - Removes the child widget from the scrollable.
+
+**get_child**()
+ - Gets the scrollable's child widget.
